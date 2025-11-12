@@ -25,6 +25,14 @@ public class Forestilling {
         return new ArrayList<>(bestillinger);
     }
 
+    public java.util.Set<LocalDate> getDatoerMedBestillinger() {
+        java.util.Set<LocalDate> datoer = new java.util.HashSet<>();
+        for (Bestilling bestilling : bestillinger) {
+            datoer.add(bestilling.getDato());
+        }
+        return datoer;
+    }
+
     public void addBestilling(Bestilling bestilling) {
         if (!bestillinger.contains(bestilling)) {
             bestillinger.add(bestilling);

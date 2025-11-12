@@ -16,16 +16,17 @@ public class ForestillingKundePane extends GridPane {
         KundePane kundePane = new KundePane();
         add(kundePane, 1, 0);
 
-        BestillingPane bestillingPane = new BestillingPane(
-                forestillingPane.getLvwForestillinger(),
-                kundePane.getLvwKunder()
-        );
-        add(bestillingPane, 2, 0);
-
         StatistikPane statistikPane = new StatistikPane(
                 forestillingPane.getLvwForestillinger(),
                 kundePane.getLvwKunder()
         );
+
+        BestillingPane bestillingPane = new BestillingPane(
+                forestillingPane.getLvwForestillinger(),
+                kundePane.getLvwKunder(),
+                statistikPane
+        );
+        add(bestillingPane, 2, 0);
         add(statistikPane, 3, 0);
 
         setPrefWidth(1200);

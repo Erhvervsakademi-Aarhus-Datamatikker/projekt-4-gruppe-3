@@ -61,18 +61,47 @@ public class Controller {
         return Storage.getPladser();
     }
 
+    public static void opretAllePladser() {
+        // 15 rækker, 20 pladser per række
+        for (int række = 1; række <= 15; række++) {
+            for (int nr = 1; nr <= 20; nr++) {
+                int pris;
+                PladsType type = PladsType.STANDARD;
+
+                // Pris baseret på række
+                if (række <= 5) {
+                    pris = 500;
+                } else if (række <= 11) {
+                    pris = 450;
+                } else {
+                    pris = 400;
+                }
+
+                // Særlige pladser
+                if (række == 15) { // Kørestolspladser på bagerste række
+                    type = PladsType.KØRESTOL;
+                    pris = 400; // Fast pris for kørestol
+                } else if (række == 12) { // Ekstra benplads
+                    type = PladsType.EKSTRABEN;
+                    pris += 50; // Tillæg
+                }
+                createPlads(række, nr, pris, type);
+            }
+        }
+    }
+
     // ---------- BESTILLING ----------
-    public static Bestilling opretBestillingMedPladser(Forestilling forestilling, Kunde kunde, LocalDate dato, ArrayList<Plads> pladser) {
+    public static Bestilling opretBestillingMedPladser(Forestilling forestilling, Kunde kunde, LocalDate dato, ArrayList<Plads> pladser) throws SeatNotAvailableException {
 
         // Tjek at datoen er indenfor perioden
         if (dato.isBefore(forestilling.getStartDato()) || dato.isAfter(forestilling.getSlutDato())) {
-            return null;
+            throw new SeatNotAvailableException("Datoen " + dato + " er uden for forestillingens periode (" + forestilling.getStartDato() + " - " + forestilling.getSlutDato() + ").");
         }
 
         // Tjek at ALLE pladser er ledige
         for (Plads plads : pladser) {
             if (!forestilling.erPladsLedig(plads.getRække(), plads.getNr(), dato)) {
-                return null;
+                throw new SeatNotAvailableException("Plads Række " + plads.getRække() + ", Nr " + plads.getNr() + " er ikke ledig på dato " + dato + ".");
             }
         }
 
